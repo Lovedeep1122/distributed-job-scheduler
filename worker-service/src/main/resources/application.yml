@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: worker-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/job_scheduler?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER:djs_user}
+    password: ${DB_PASSWORD:djs_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+worker:
+  id: ${WORKER_ID:worker-1}
+  batch-size: 5
+  concurrency: 4
+  poll-interval-ms: 1000
+  lease-seconds: 30
+  heartbeat-interval-ms: 10000
